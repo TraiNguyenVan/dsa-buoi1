@@ -73,9 +73,8 @@ Roots solveQuadratic(double a, double b, double c)
     }
 
     double sqrtDelta = sqrt(delta);
-    double q = -0.5 * (b + copysign(sqrtDelta, b));
-    double x1 = q / a;
-    double x2 = c / q;
+    double x1 = (-b - sqrtDelta) / (2 * a);
+    double x2 = (-b + sqrtDelta) / (2 * a);
     if (x1 > x2)
         swap(x1, x2);
     return {2, x1, x2};
