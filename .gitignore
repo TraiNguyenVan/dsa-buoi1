@@ -1,0 +1,20 @@
+# C++ build artifacts
+*.o
+/cpp/Project1
+/cpp/lab1A
+/cpp/lab1B
+/cpp/lab2A
+/cpp/lab2B
+
+# Windows executables
+*.exe
+
+# Build / packaging output (Makefile)
+/build/
+/dist/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# NOTE: output/ is NOT ignored - ket qua chay va phieu bao cao phai duoc commit.

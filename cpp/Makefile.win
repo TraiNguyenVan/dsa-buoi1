@@ -1,0 +1,55 @@
+# Project: Project1
+# Makefile created by Dev-C++ 5.11
+#
+# Windows (MinGW-w64 / Dev-C++): bien dich CA 4 bai lab cua Buoi 1.
+# Moi bai lab co ham main() rieng nen moi bai tao mot file thuc thi rieng:
+# lab1A.exe, lab1B.exe, lab2A.exe, lab2B.exe.
+# (File thuc thi Project1.exe cua project Dev-C++ = lab1A.)
+
+CPP      = g++.exe
+CC       = gcc.exe
+WINDRES  = windres.exe
+OBJ      = lab1A_do_phuc_tap.o lab1B_ve_nha.o lab2A_sap_xep_tim_kiem.o lab2B_ve_nha.o
+LINKOBJ  = lab1A_do_phuc_tap.o
+LIBS     = -L"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib" -L"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/lib" -static-libgcc
+INCS     = -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include"
+CXXINCS  = -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include/c++"
+BIN      = Project1.exe
+BINS     = lab1A.exe lab1B.exe lab2A.exe lab2B.exe
+CXXFLAGS = $(CXXINCS) 
+CFLAGS   = $(INCS) 
+RM       = rm.exe -f
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) $(BINS) all-after
+
+clean: clean-custom
+	${RM} $(OBJ) $(BIN) $(BINS)
+
+$(BIN): $(LINKOBJ)
+	$(CPP) $(LINKOBJ) -o $(BIN) $(LIBS)
+
+lab1A.exe: lab1A_do_phuc_tap.o
+	$(CPP) lab1A_do_phuc_tap.o -o lab1A.exe $(LIBS)
+
+lab1B.exe: lab1B_ve_nha.o
+	$(CPP) lab1B_ve_nha.o -o lab1B.exe $(LIBS)
+
+lab2A.exe: lab2A_sap_xep_tim_kiem.o
+	$(CPP) lab2A_sap_xep_tim_kiem.o -o lab2A.exe $(LIBS)
+
+lab2B.exe: lab2B_ve_nha.o
+	$(CPP) lab2B_ve_nha.o -o lab2B.exe $(LIBS)
+
+lab1A_do_phuc_tap.o: lab1A_do_phuc_tap.cpp
+	$(CPP) -c lab1A_do_phuc_tap.cpp -o lab1A_do_phuc_tap.o $(CXXFLAGS)
+
+lab1B_ve_nha.o: lab1B_ve_nha.cpp
+	$(CPP) -c lab1B_ve_nha.cpp -o lab1B_ve_nha.o $(CXXFLAGS)
+
+lab2A_sap_xep_tim_kiem.o: lab2A_sap_xep_tim_kiem.cpp
+	$(CPP) -c lab2A_sap_xep_tim_kiem.cpp -o lab2A_sap_xep_tim_kiem.o $(CXXFLAGS)
+
+lab2B_ve_nha.o: lab2B_ve_nha.cpp
+	$(CPP) -c lab2B_ve_nha.cpp -o lab2B_ve_nha.o $(CXXFLAGS)
