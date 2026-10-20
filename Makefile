@@ -52,7 +52,7 @@ OUT_PY_2B  := $(OUT_DIR)/python/$(MSSV)_Lab2B_output.txt
 OUT_LOGS := $(OUT_CPP_1A) $(OUT_CPP_1B) $(OUT_CPP_2A) $(OUT_CPP_2B) \
             $(OUT_PY_1A)  $(OUT_PY_1B)  $(OUT_PY_2A)  $(OUT_PY_2B)
 
-.PHONY: all run test output package clean verify help
+.PHONY: all run test output package clean clean-output verify help
 
 # =====================================================================
 #  all - bien dich ca 4 bai C++ vao build/ (KHONG bien dich vao cpp/)
@@ -131,8 +131,15 @@ output: all
 #     (moi zip gom: ma nguon cpp/ + python/, file ket qua chay C++ va Python,
 #      va phieu bao cao PHIEU_BAO_CAO_LabXX.md neu da co)
 # =====================================================================
-package: output
+#  KHONG phu thuoc vao `output`: dung chinh cac file ket qua da commit,
+#  neu khong thi zip se khac voi file trong output/ da nop.
+package: all
 	@mkdir -p $(DIST_DIR)
+	@for f in $(OUT_LOGS); do \
+	  if [ ! -f "$$f" ]; then \
+	    echo "  ! THIEU file ket qua chay: $$f"; \
+	    echo "    Hay chay 'make output' truoc khi dong goi."; exit 1; fi; \
+	done
 	@for pair in Lab1B:$(LAB_1B) Lab2B:$(LAB_2B); do \
 	  lab=$${pair%%:*}; base=$${pair##*:}; \
 	  zipname="$(DIST_DIR)/$(MSSV)_$(NAME)_$$lab.zip"; \
@@ -153,10 +160,14 @@ package: output
 	done
 
 # =====================================================================
-#  clean - xoa build/, dist/ va cac file ket qua da sinh
+#  clean - xoa build/ va dist/
+#  KHONG xoa cac file ket qua chay trong output/ vi chung da duoc commit
+#  (dung 'make clean-output' neu that su muon xoa).
 # =====================================================================
 clean:
 	rm -rf $(BUILD_DIR) $(DIST_DIR)
+
+clean-output:
 	rm -f $(OUT_DIR)/cpp/$(MSSV)_*_output.txt $(OUT_DIR)/python/$(MSSV)_*_output.txt
 	@rmdir $(OUT_DIR)/cpp $(OUT_DIR)/python $(OUT_DIR) 2>/dev/null || true
 
@@ -167,4 +178,6 @@ help:
 	@echo "make test     - bien dich + chay $(TOOLS_DIR)/check_targets.py"
 	@echo "make output   - luu 8 file ket qua vao $(OUT_DIR)/"
 	@echo "make package  - tao 2 file zip nop bai trong $(DIST_DIR)/"
+	@echo "make clean    - xoa build/ va dist/ (giu nguyen output/ da commit)"
+	@echo "make clean-output - xoa cac file ket qua chay trong $(OUT_DIR)/"
 	@echo "make clean    - xoa $(BUILD_DIR)/, $(DIST_DIR)/ va file ket qua"
