@@ -1,0 +1,87 @@
+===== BAI 2.1: Selection / Insertion / Bubble =====
+Selection tren 5 2 9 1 5 6:
+  pass 1: 1 2 9 5 5 6 
+  pass 2: 1 2 9 5 5 6 
+  pass 3: 1 2 5 9 5 6 
+  pass 4: 1 2 5 5 9 6 
+  pass 5: 1 2 5 5 6 9 
+  => comps = 15, moves = 4  [OK]
+Insertion tren 5 2 9 1 5 6:
+  pass 1: 2 5 9 1 5 6 
+  pass 2: 2 5 9 1 5 6 
+  pass 3: 1 2 5 9 5 6 
+  pass 4: 1 2 5 5 9 6 
+  pass 5: 1 2 5 5 6 9 
+  => comps = 9, moves = 6  [OK]
+Bubble tren 5 2 9 1 5 6:
+  pass 1: 2 5 1 5 6 9 
+  pass 2: 2 1 5 5 6 9 
+  pass 3: 1 2 5 5 6 9 
+  pass 4: 1 2 5 5 6 9 
+  => comps = 14, moves = 6  [OK]
+
+n = 1000                  ngau nhien           da sap tang              sap giam
+(comps / moves)
+ Selection             499500 / 991            499500 / 0          499500 / 503
+ Insertion          246746 / 245749               999 / 0       499500 / 499497
+    Bubble          497420 / 245749               999 / 0       499500 / 499497
+
+===== BAI 2.2: Quick sort vs Merge sort =====
+Mau 5 2 9 1 5 6 -> quick: 1 2 5 5 6 9 
+                  merge: 1 2 5 5 6 9 
+   ngau nhien n=1000: quick comps =   12116   merge comps =   8697  [OK]
+       da sap n=1000: quick comps =  499500   merge comps =   5044  [OK]
+N = 1 000 000 ngau nhien: quick 92.61 ms | merge 148.10 ms | std::sort 78.35 ms  [OK]
+
+===== BAI 2.3a: Tim kiem nhi phan =====
+Tim x = 23:
+  step 1: lo=0 hi=9 mid=4 a[mid]=16
+  step 2: lo=5 hi=9 mid=7 a[mid]=56
+  step 3: lo=5 hi=6 mid=5 a[mid]=23
+  => pos = 5
+Tim x = 91:
+  step 1: lo=0 hi=9 mid=4 a[mid]=16
+  step 2: lo=5 hi=9 mid=7 a[mid]=56
+  step 3: lo=8 hi=9 mid=8 a[mid]=72
+  step 4: lo=9 hi=9 mid=9 a[mid]=91
+  => pos = 9
+Tim x = 4:
+  step 1: lo=0 hi=9 mid=4 a[mid]=16
+  step 2: lo=0 hi=3 mid=1 a[mid]=5
+  step 3: lo=0 hi=0 mid=0 a[mid]=2
+  => pos = -1
+Kiem tra 12 truy van: [OK]
+
+===== BAI 2.3b: Bang bam, m = 11 =====
+Khoa: 12 25 35 26 5
+ Chaining:
+  [ 0]
+  [ 1] -> 12
+  [ 2] -> 35
+  [ 3] -> 25
+  [ 4] -> 26
+  [ 5] -> 5
+  [ 6]
+  [ 7]
+  [ 8]
+  [ 9]
+  [10]
+ Linear probing:
+  [0]_ [1]12 [2]35 [3]25 [4]26 [5]5 [6]_ [7]_ [8]_ [9]_ [10]_ 
+ So probe khi tim (chaining / linear):  12:1/1  25:1/1  35:1/1  26:1/1  5:1/1  | khoa 23 (khong co): 1/6
+Khoa: 22 33 44 1 12
+ Chaining:
+  [ 0] -> 44 -> 33 -> 22
+  [ 1] -> 12 -> 1
+  [ 2]
+  [ 3]
+  [ 4]
+  [ 5]
+  [ 6]
+  [ 7]
+  [ 8]
+  [ 9]
+  [10]
+ Linear probing:
+  [0]22 [1]33 [2]44 [3]1 [4]12 [5]_ [6]_ [7]_ [8]_ [9]_ [10]_ 
+ So probe khi tim (chaining / linear):  22:3/1  33:2/2  44:1/3  1:2/3  12:1/4  | khoa 23 (khong co): 2/5
