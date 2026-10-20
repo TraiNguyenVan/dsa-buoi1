@@ -10,6 +10,7 @@
 #     make run      -> bien dich + chay ca 8 chuong trinh (4 C++ + 4 Python)
 #     make test     -> bien dich + chay python3 tools/check_targets.py
 #     make output   -> luu 8 file ket qua chay vao output/cpp va output/python
+#     make docs     -> sinh 5 file .docx (Word) tu 4 file .md
 #     make package  -> tao 2 file zip nop bai ve nha vao dist/
 #     make clean    -> xoa build/, dist/ va cac file ket qua sinh ra
 # =====================================================================
@@ -52,7 +53,7 @@ OUT_PY_2B  := $(OUT_DIR)/python/$(MSSV)_Lab2B_output.txt
 OUT_LOGS := $(OUT_CPP_1A) $(OUT_CPP_1B) $(OUT_CPP_2A) $(OUT_CPP_2B) \
             $(OUT_PY_1A)  $(OUT_PY_1B)  $(OUT_PY_2A)  $(OUT_PY_2B)
 
-.PHONY: all run test output package clean clean-output verify help
+.PHONY: all run test output package clean clean-output clean-docs docs verify help
 
 # =====================================================================
 #  all - bien dich ca 4 bai C++ vao build/ (KHONG bien dich vao cpp/)
@@ -129,7 +130,8 @@ output: all
 #     dist/N25DECE085_NguyenVanTrai_Lab1B.zip
 #     dist/N25DECE085_NguyenVanTrai_Lab2B.zip
 #     (moi zip gom: ma nguon cpp/ + python/, file ket qua chay C++ va Python,
-#      va phieu bao cao PHIEU_BAO_CAO_LabXX.md neu da co)
+#      va phieu bao cao PHIEU_BAO_CAO_LabXX.md + PHIEU_BAO_CAO_LabXX.docx
+#      neu da co)
 # =====================================================================
 #  KHONG phu thuoc vao `output`: dung chinh cac file ket qua da commit,
 #  neu khong thi zip se khac voi file trong output/ da nop.
@@ -154,10 +156,28 @@ package: all
 	  report=$$(ls PHIEU_BAO_CAO_$$lab.md $(OUT_DIR)/PHIEU_BAO_CAO_$$lab.md docs/PHIEU_BAO_CAO_$$lab.md 2>/dev/null | head -n 1); \
 	  if [ -n "$$report" ]; then cp "$$report" "$$tmp/"; echo "  + phieu bao cao: $$report"; \
 	  else echo "  ! CHUA CO PHIEU_BAO_CAO_$$lab.md (dong goi van hoan tat, thieu phieu bao cao)"; fi; \
+	  reportdocx=$$(ls PHIEU_BAO_CAO_$$lab.docx $(OUT_DIR)/PHIEU_BAO_CAO_$$lab.docx docs/PHIEU_BAO_CAO_$$lab.docx 2>/dev/null | head -n 1); \
+	  if [ -n "$$reportdocx" ]; then cp "$$reportdocx" "$$tmp/"; echo "  + phieu bao cao (Word): $$reportdocx"; \
+	  else echo "  ! CHUA CO PHIEU_BAO_CAO_$$lab.docx (chay 'make docs' de sinh lai)"; fi; \
 	  (cd "$$tmp" && zip -qr "$$zippath" .); \
 	  rm -rf "$$tmp"; \
 	  echo "  -> $$zipname"; \
 	done
+
+# =====================================================================
+#  docs - sinh lai 5 file .docx (Word) tu 4 file .md
+#     canh goi npm 'docx' (>= 9); node_modules phai nam NGOAI repo:
+#         npm install --prefix /tmp/docxbuild docx
+#         NODE_PATH=/tmp/docxbuild/node_modules make docs
+# =====================================================================
+docs:
+	@if [ -z "$$NODE_PATH" ]; then \
+	  echo "  ! Canh dat package 'docx' va tro bien moi truong NODE_PATH, vi du:"; \
+	  echo "      npm install --prefix /tmp/docxbuild docx"; \
+	  echo "      NODE_PATH=/tmp/docxbuild/node_modules make docs"; \
+	  exit 1; \
+	fi
+	@node $(TOOLS_DIR)/make_reports_docx.js
 
 # =====================================================================
 #  clean - xoa build/ va dist/
@@ -171,13 +191,21 @@ clean-output:
 	rm -f $(OUT_DIR)/cpp/$(MSSV)_*_output.txt $(OUT_DIR)/python/$(MSSV)_*_output.txt
 	@rmdir $(OUT_DIR)/cpp $(OUT_DIR)/python $(OUT_DIR) 2>/dev/null || true
 
+# xoa cac file .docx da sinh (khong commit - can 'make docs' de sinh lai)
+clean-docs:
+	rm -f PHIEU_BAO_CAO_Lab1A.docx PHIEU_BAO_CAO_Lab1B.docx \
+	      PHIEU_BAO_CAO_Lab2A.docx PHIEU_BAO_CAO_Lab2B.docx \
+	      PHIEU_BAO_CAO_BUOI1.docx
+
 help:
 	@echo "make all      - bien dich 4 bai C++ vao $(BUILD_DIR)/"
 	@echo "make verify   - bien dich $(BUILD_DIR)/verify_1_1 (kiem chung cau hoi 1.1-1)"
 	@echo "make run      - bien dich + chay ca 8 chuong trinh"
 	@echo "make test     - bien dich + chay $(TOOLS_DIR)/check_targets.py"
 	@echo "make output   - luu 8 file ket qua vao $(OUT_DIR)/"
+	@echo "make docs     - sinh 5 file .docx (Word) tu 4 file .md (can NODE_PATH)"
 	@echo "make package  - tao 2 file zip nop bai trong $(DIST_DIR)/"
 	@echo "make clean    - xoa build/ va dist/ (giu nguyen output/ da commit)"
 	@echo "make clean-output - xoa cac file ket qua chay trong $(OUT_DIR)/"
+	@echo "make clean-docs   - xoa 5 file .docx da sinh"
 	@echo "make clean    - xoa $(BUILD_DIR)/, $(DIST_DIR)/ va file ket qua"
