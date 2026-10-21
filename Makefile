@@ -12,7 +12,8 @@
 #     make output   -> luu 8 file ket qua chay vao output/cpp va output/python
 #     make docs     -> sinh 5 file .docx (Word) tu 4 file .md
 #     make package  -> tao 2 file zip nop bai ve nha vao dist/
-#     make clean    -> xoa build/, dist/ va cac file ket qua sinh ra
+#     make clean    -> xoa build/ va dist/ (giu nguyen output/ da commit)
+#     make clean-output -> xoa cac file ket qua chay trong output/
 # =====================================================================
 
 CXX      := g++
@@ -177,6 +178,12 @@ docs:
 	  echo "      NODE_PATH=/tmp/docxbuild/node_modules make docs"; \
 	  exit 1; \
 	fi
+	@if ! node -e "require.resolve('docx')" >/dev/null 2>&1; then \
+	  echo "  ! Khong tim thay package 'docx' trong NODE_PATH='$$NODE_PATH'."; \
+	  echo "      Cai dat: npm install --prefix /tmp/docxbuild docx"; \
+	  echo "      chay lai: NODE_PATH=/tmp/docxbuild/node_modules make docs"; \
+	  exit 1; \
+	fi
 	@node $(TOOLS_DIR)/make_reports_docx.js
 
 # =====================================================================
@@ -208,4 +215,3 @@ help:
 	@echo "make clean    - xoa build/ va dist/ (giu nguyen output/ da commit)"
 	@echo "make clean-output - xoa cac file ket qua chay trong $(OUT_DIR)/"
 	@echo "make clean-docs   - xoa 5 file .docx da sinh"
-	@echo "make clean    - xoa $(BUILD_DIR)/, $(DIST_DIR)/ va file ket qua"
